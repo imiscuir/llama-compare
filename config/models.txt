@@ -1,0 +1,4 @@
+# Use this file to configure which models to use in the comparison.
+# One model per line, no spaces. Lines starting with # are ignored.
+gemma3:4b
+qwen2.5:3b

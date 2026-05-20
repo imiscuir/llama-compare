@@ -1,0 +1,5 @@
+results/output/*.txt
+results/benchmark-results.csv
+results/benchmark-results.csv.*
+__pycache__/
+tests/

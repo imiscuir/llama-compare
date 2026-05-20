@@ -1,0 +1,17 @@
+# Prompts for Llama Compare
+#
+# Format:
+#   key: prompt text (one line)
+#
+# - Keys must be unique, no spaces (use hyphens).
+# - Lines starting with # are ignored.
+# - Empty lines are ignored.
+# - To add a prompt: add a new line with a unique key and text.
+# - To remove: comment out the line or delete it.
+#
+# The "custom" key is reserved — handled automatically by the script.
+
+dir-compare: Write a Java class that recursively compares two directories using java.nio.file. Return added, removed, or modified files.
+json-parse: Write a Python function to parse a large JSON file in chunks using a generator.
+sort-algo: Implement quicksort in Rust with comments explaining each step.
+business-plan: Write a complete business campaign for a newly created startup that is developing a home and small business financial app.

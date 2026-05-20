@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Llama Compare Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.2/papaparse.min.js"></script>
+<link rel="stylesheet" href="web/dashboard.css">
+</head>
+<body>
+
+<!-- ─── Nav ─── -->
+<nav>
+  <div style="max-width:1400px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between">
+    <div class="brand"><span>&#x26A1;</span> Llama Compare</div>
+    <div class="tabs">
+      <a href="/" class="active">&#x1F4CA; Dashboard</a>
+      <a href="/run.html">&#x25B6; Run</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ─── Summary ─── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">&#x25A3;</span> Summary
+      <span class="sub" id="data-status">Loading...</span>
+    </div>
+    <div class="cards" id="summary-cards"></div>
+  </div>
+
+  <!-- ─── Charts ─── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">&#x2726;</span> Charts
+    </div>
+    <div class="charts" id="charts">
+      <div class="chart-card"><h3>Avg Duration by Model (s)</h3><canvas id="chart-duration"></canvas></div>
+      <div class="chart-card" id="chart-status-card"><h3>Status Distribution</h3><canvas id="chart-status"></canvas></div>
+      <div class="chart-card"><h3>Avg Eval Rate by Model (tok/s)</h3><canvas id="chart-evalrate"></canvas></div>
+      <div class="chart-card"><h3>Total Tokens by Model</h3><canvas id="chart-tokens"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ─── Runs ─── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">&#x229E;</span> Runs
+      <span class="sub" id="run-count"></span>
+    </div>
+
+    <div class="filter-bar" id="filters">
+      <div class="filter-group">
+        <label for="filter-model">Model</label>
+        <select id="filter-model"><option value="">All</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-prompt">Prompt</label>
+        <select id="filter-prompt"><option value="">All</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-status">Status</label>
+        <select id="filter-status"><option value="">All</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-run">Run</label>
+        <select id="filter-run"><option value="">All</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="search-input">Search</label>
+        <input type="search" id="search-input" placeholder="model, prompt, run&hellip;">
+      </div>
+      <button class="btn-reset" id="reset-filters">Reset</button>
+    </div>
+
+    <div id="jobs-container"></div>
+
+    <div class="empty-state" id="empty-state" style="display:none">
+      <h3>No data yet</h3>
+      <p>Run a benchmark to see results here.</p>
+      <a href="/run.html" class="btn-empty">&#x25B6; Run a Benchmark</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── Popover ─── -->
+<div class="popover" id="popover">
+  <div class="popover-header">
+    <span class="popover-title"></span>
+    <button class="popover-close" id="popover-close">&times;</button>
+  </div>
+  <div class="popover-body">
+    <pre class="popover-output" id="popover-output">Loading...</pre>
+  </div>
+  <div class="popover-footer">
+    <button class="btn-icon" id="popover-full">&#x1F50D; Open full output</button>
+  </div>
+</div>
+
+<!-- ─── View Overlay ─── -->
+<div class="overlay" id="view-overlay">
+  <div class="overlay-header">
+    <h2 id="view-title">Output</h2>
+    <button class="btn-close" id="view-close">&times;</button>
+  </div>
+  <div class="overlay-body">
+    <div class="single-meta" id="view-meta"></div>
+    <pre class="single-output" id="view-output">Loading...</pre>
+  </div>
+</div>
+
+<!-- ─── Compare Overlay ─── -->
+<div class="overlay" id="compare-overlay">
+  <div class="overlay-header">
+    <h2 id="compare-title">Compare</h2>
+    <button class="btn-close" id="compare-close">&times;</button>
+  </div>
+  <div class="overlay-body">
+    <div class="compare-grid" id="compare-grid"></div>
+  </div>
+</div>
+
+<script src="web/dashboard.js"></script>
+</body>
+</html>
